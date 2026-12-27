@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "typst-mcp"
+version = "0.1.0"
+description = "Token-efficient Model Context Protocol (MCP) server for Typst (compile .typ to PDF/PNG/SVG, inline markup compilation, and templates)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Yashkumar Navadiya"}]
+keywords = ["typst", "mcp", "pdf", "typesetting", "latex", "reports"]
+dependencies = []
+
+[project.scripts]
+typst-mcp = "typst_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

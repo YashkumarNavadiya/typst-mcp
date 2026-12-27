@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.YashkumarNavadiya/typst-mcp",
+  "title": "Typst MCP",
+  "description": "Token-efficient MCP server for Typst document compilation, templates, and PDF/PNG/SVG export.",
+  "repository": {
+    "url": "https://github.com/YashkumarNavadiya/typst-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "typst-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
