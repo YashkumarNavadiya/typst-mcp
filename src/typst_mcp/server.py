@@ -16,6 +16,7 @@ TEMPLATES = {
     "report": '#set page(margin: 2cm)\n#set text(font: "Linux Libertine", size: 11pt)\n\n= {title}\n\n{body}\n',
     "invoice": '#set page(margin: 1.8cm)\n= INVOICE: {title}\n\n#line(length: 100%)\n\n{body}\n',
     "slides": '#set page(paper: "presentation-16-9", margin: 1.5cm)\n#set text(size: 20pt)\n\n= {title}\n\n{body}\n',
+    "letter": '#set page(margin: 2.5cm)\n= {title}\n\n{body}\n',
 }
 
 
@@ -30,9 +31,9 @@ TOOLS: list[dict[str, Any]] = [
     _tool("typst_status", "Check typst CLI availability and version", {}),
     _tool(
         "typst_build",
-        "Typst ops: compile, compile_inline, create_template, query",
+        "Typst ops: compile, compile_inline, export_images, create_template, query, list_fonts",
         {
-            "action": {"type": "string", "enum": ["compile", "compile_inline", "create_template", "query"]},
+            "action": {"type": "string", "enum": ["compile", "compile_inline", "export_images", "create_template", "query", "list_fonts"]},
             "params": {"type": "object", "default": {}},
         },
         ["action"],
@@ -83,6 +84,13 @@ def _dispatch_tool(name: str, args: dict[str, Any]) -> Any:
             return {"output_path": str(out), "template": tpl}
 
         tb = _typst_bin()
+        if act == "list_fonts":
+            proc = subprocess.run([tb, "fonts"], capture_output=True, text=True, timeout=20, check=False)  # nosec B603
+            if proc.returncode != 0:
+                raise RuntimeError(proc.stderr.strip())
+            fonts = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
+            return {"count": len(fonts), "fonts": fonts[:200]}
+
         if act == "compile":
             inp = _check_allowed_path(p["input_path"])
             out = _check_allowed_path(p["output_path"])
@@ -91,6 +99,19 @@ def _dispatch_tool(name: str, args: dict[str, Any]) -> Any:
             if proc.returncode != 0:
                 raise RuntimeError(proc.stderr.strip())
             return {"output_path": str(out)}
+
+        if act == "export_images":
+            inp = _check_allowed_path(p["input_path"])
+            out_dir = _check_allowed_path(p["output_dir"])
+            out_dir.mkdir(parents=True, exist_ok=True)
+            fmt = str(p.get("format", "png")).lower()
+            ppi = int(p.get("ppi", 144))
+            pattern = str(out_dir / f"{inp.stem}-{{p}}.{fmt}")
+            proc = subprocess.run([tb, "compile", "--format", fmt, "--ppi", str(ppi), str(inp), pattern], capture_output=True, text=True, timeout=60, check=False)  # nosec B603
+            if proc.returncode != 0:
+                raise RuntimeError(proc.stderr.strip())
+            files = sorted(str(f) for f in out_dir.glob(f"{inp.stem}-*.{fmt}"))
+            return {"output_dir": str(out_dir), "files": files}
 
         if act == "compile_inline":
             out = _check_allowed_path(p["output_path"])
@@ -122,7 +143,7 @@ def handle_rpc_request(req: dict[str, Any]) -> dict[str, Any] | None:
     if method == "notifications/initialized":
         return None
     if method == "initialize":
-        return {"jsonrpc": "2.0", "id": req_id, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}, "prompts": {}, "resources": {}}, "serverInfo": {"name": "typst-mcp", "version": "0.1.1"}}}
+        return {"jsonrpc": "2.0", "id": req_id, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}, "prompts": {}, "resources": {}}, "serverInfo": {"name": "typst-mcp", "version": "0.2.0"}}}
     if method == "tools/list":
         return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": TOOLS}}
     if method == "prompts/list":
