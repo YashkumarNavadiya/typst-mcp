@@ -16,5 +16,10 @@ dependencies = []
 [project.scripts]
 typst-mcp = "typst_mcp.server:main"
 
+[project.urls]
+Homepage = "https://mcprush.com/yashkumarnavadiya/typst-mcp"
+Repository = "https://github.com/YashkumarNavadiya/typst-mcp"
+Issues = "https://github.com/YashkumarNavadiya/typst-mcp/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
