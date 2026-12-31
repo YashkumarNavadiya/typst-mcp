@@ -20,24 +20,42 @@ TEMPLATES = {
 }
 
 
-def _tool(name: str, description: str, properties: dict[str, Any], required: list[str] | None = None) -> dict[str, Any]:
-    schema: dict[str, Any] = {"type": "object", "properties": properties}
-    if required:
-        schema["required"] = required
-    return {"name": name, "description": description, "inputSchema": schema}
-
-
 TOOLS: list[dict[str, Any]] = [
-    _tool("typst_status", "Check typst CLI availability and version", {}),
-    _tool(
-        "typst_build",
-        "Typst ops: compile, compile_inline, export_images, create_template, query, list_fonts",
-        {
-            "action": {"type": "string", "enum": ["compile", "compile_inline", "export_images", "create_template", "query", "list_fonts"]},
-            "params": {"type": "object", "default": {}},
-        },
-        ["action"],
-    ),
+    {
+        "name": "typst_status",
+        "description": "Check typst CLI availability and version",
+        "inputSchema": {
+            "type": "object",
+            "properties": {}
+        }
+    },
+    {
+        "name": "typst_build",
+        "description": "Typst ops: compile, compile_inline, export_images, create_template, query, list_fonts",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "compile",
+                        "compile_inline",
+                        "export_images",
+                        "create_template",
+                        "query",
+                        "list_fonts"
+                    ]
+                },
+                "params": {
+                    "type": "object",
+                    "default": {}
+                }
+            },
+            "required": [
+                "action"
+            ]
+        }
+    }
 ]
 
 

@@ -15,7 +15,21 @@
       "version": "0.2.0",
       "transport": {
         "type": "stdio"
-      }
+      },
+      "environmentVariables": [
+        {
+          "name": "TYPST_MCP_ALLOWED_ROOTS",
+          "description": "Configuration value for TYPST_MCP_ALLOWED_ROOTS",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "TYPST_MCP_BIN",
+          "description": "Configuration value for TYPST_MCP_BIN",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
     }
   ]
 }
