@@ -1,5 +1,7 @@
 # typst-mcp
 
+[![Typst MCP server](https://mcprush.com/badge/typst-mcp/card.svg)](https://mcprush.com/to/typst-mcp?ref=badge)
+
 [![CI](https://github.com/YashkumarNavadiya/typst-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/YashkumarNavadiya/typst-mcp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
